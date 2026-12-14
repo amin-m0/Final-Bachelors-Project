@@ -1,0 +1,905 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.75rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ===== SOLID MEDICAL INTERFACE ===== */
+
+/* Main Container */
+.hologram-container {
+  background: #0f172a;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Static Grid Background */
+.hologram-grid {
+  background-image: linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  position: fixed;
+  inset: 0;
+  opacity: 0.3;
+}
+
+/* Static Panels */
+.hologram-panel {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.1);
+}
+
+.hologram-panel-bg {
+  background: rgba(6, 182, 212, 0.02);
+}
+
+.hologram-panel-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+  position: relative;
+  background: rgba(6, 182, 212, 0.05);
+}
+
+.hologram-panel-content {
+  padding: 1.5rem;
+}
+
+/* Static Corner Lights */
+.hologram-panel-corner-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hologram-corner-light {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(6, 182, 212, 0.6);
+  border-radius: 50%;
+}
+
+.hologram-corner-light.top-left {
+  top: 8px;
+  left: 8px;
+}
+.hologram-corner-light.top-right {
+  top: 8px;
+  right: 8px;
+}
+.hologram-corner-light.bottom-left {
+  bottom: 8px;
+  left: 8px;
+}
+.hologram-corner-light.bottom-right {
+  bottom: 8px;
+  right: 8px;
+}
+
+/* Static Text */
+.hologram-text-primary {
+  color: rgba(6, 182, 212, 0.9);
+  font-weight: 700;
+}
+
+.hologram-text-secondary {
+  color: rgba(6, 182, 212, 0.7);
+}
+
+.hologram-text-accent {
+  color: rgba(147, 51, 234, 0.9);
+}
+
+/* Static Icons */
+.hologram-icon-container {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.hologram-core-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(6, 182, 212, 0.1);
+  border: 2px solid rgba(6, 182, 212, 0.5);
+  border-radius: 50%;
+  padding: 12px;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+}
+
+.hologram-pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(6, 182, 212, 0.2);
+  border-radius: 50%;
+}
+
+.hologram-orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  border: 1px solid rgba(147, 51, 234, 0.2);
+  border-radius: 50%;
+}
+
+.hologram-orbit-dot {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: rgba(147, 51, 234, 0.6);
+  border-radius: 50%;
+}
+
+.hologram-icon-small {
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.1);
+}
+
+/* Static Glows */
+.hologram-glow-cyan {
+  filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.4));
+}
+.hologram-glow-blue {
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.4));
+}
+.hologram-glow-purple {
+  filter: drop-shadow(0 0 6px rgba(147, 51, 234, 0.4));
+}
+.hologram-glow-green {
+  filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.4));
+}
+.hologram-glow-amber {
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.4));
+}
+.hologram-glow-red {
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.4));
+}
+
+/* Status Badges */
+.hologram-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 20px;
+  padding: 8px 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.1);
+}
+
+/* Upload Zone */
+.hologram-upload-zone {
+  border: 2px dashed rgba(6, 182, 212, 0.4);
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+  background: rgba(6, 182, 212, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.hologram-upload-zone:hover {
+  border-color: rgba(6, 182, 212, 0.6);
+  background: rgba(6, 182, 212, 0.08);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+}
+
+/* Image Container */
+.hologram-image-container {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.hologram-image-frame {
+  position: relative;
+  background: rgba(15, 23, 42, 0.9);
+  border: 2px solid rgba(6, 182, 212, 0.4);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+}
+
+.hologram-scan-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.2;
+}
+
+.hologram-image-status {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: 20px;
+  padding: 8px 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
+}
+
+/* Static Buttons */
+.hologram-button-primary {
+  position: relative;
+  background: rgba(6, 182, 212, 0.15);
+  border: 2px solid rgba(6, 182, 212, 0.5);
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  color: rgba(6, 182, 212, 0.9);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.1);
+}
+
+.hologram-button-primary:hover:not(:disabled) {
+  border-color: rgba(6, 182, 212, 0.8);
+  background: rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.2);
+  transform: translateY(-1px);
+}
+
+.hologram-button-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hologram-button-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hologram-button-secondary {
+  background: rgba(71, 85, 105, 0.2);
+  border: 1px solid rgba(71, 85, 105, 0.4);
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  color: rgba(148, 163, 184, 0.9);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.hologram-button-secondary:hover {
+  border-color: rgba(71, 85, 105, 0.6);
+  background: rgba(71, 85, 105, 0.3);
+}
+
+.hologram-button-small {
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 8px;
+  padding: 8px 16px;
+  color: rgba(6, 182, 212, 0.9);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.hologram-button-small:hover {
+  border-color: rgba(6, 182, 212, 0.6);
+  background: rgba(6, 182, 212, 0.15);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.1);
+}
+
+/* ===== NEURAL NETWORK VISUALIZATION ===== */
+
+/* Neural Network Container */
+.neural-network-container {
+  background: rgba(15, 23, 42, 0.95);
+  border: 2px solid rgba(6, 182, 212, 0.4);
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.1);
+}
+
+.neural-icon {
+  /* Remove animation */
+}
+
+/* Neural Status Indicators */
+.neural-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 12px;
+  padding: 6px 12px;
+  backdrop-filter: blur(10px);
+}
+
+.neural-confidence-display {
+  background: rgba(147, 51, 234, 0.1);
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  border-radius: 12px;
+  padding: 6px 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* Neural Stage Display */
+.neural-stage-display {
+  background: rgba(6, 182, 212, 0.05);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.neural-stage-progress {
+  width: 100%;
+  height: 8px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.neural-stage-bar {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.8), rgba(147, 51, 234, 0.8));
+  border-radius: 4px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.3);
+}
+
+/* 3D Neural Network */
+.neural-network-3d {
+  position: relative;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 16px;
+  padding: 1rem;
+  margin: 1.5rem 0;
+  overflow: hidden;
+}
+
+.neural-svg {
+  width: 100%;
+  height: 500px;
+  background: rgba(15, 23, 42, 0.3);
+  border-radius: 12px;
+}
+
+/* Neural Layer Labels */
+.neural-layer-label {
+  fill: rgba(6, 182, 212, 0.8);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+/* Neural Connections */
+.neural-connection {
+  transition: all 0.3s ease;
+}
+
+/* Neural Nodes */
+.neural-node {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.neural-node:hover {
+  filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.8));
+}
+
+/* Neural Node Labels */
+.neural-node-label {
+  fill: rgba(6, 182, 212, 0.9);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.neural-activation-value {
+  fill: rgba(147, 51, 234, 0.9);
+  font-size: 8px;
+  font-weight: 600;
+}
+
+/* 3D Layers */
+.neural-layers-3d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.neural-layer-3d {
+  position: absolute;
+  top: 50px;
+  width: 2px;
+  height: 400px;
+  transition: all 0.3s ease;
+}
+
+.neural-layer-3d.active .neural-layer-plane {
+  background: rgba(6, 182, 212, 0.3);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+}
+
+.neural-layer-plane {
+  width: 100%;
+  height: 100%;
+  background: rgba(6, 182, 212, 0.1);
+  border-radius: 1px;
+  transition: all 0.3s ease;
+}
+
+/* Neural Statistics */
+.neural-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.neural-stat-card {
+  background: rgba(6, 182, 212, 0.05);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.neural-stat-card:hover {
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.1);
+}
+
+/* Neural Detections */
+.neural-detections {
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1.5rem;
+}
+
+.neural-detection-badge {
+  position: relative;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 12px;
+  padding: 8px 16px;
+  color: rgba(239, 68, 68, 0.9);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+}
+
+/* Feature Cards */
+.hologram-feature-card {
+  position: relative;
+  background: rgba(6, 182, 212, 0.05);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.hologram-feature-card:hover {
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.1);
+  transform: translateY(-1px);
+}
+
+.hologram-icon-feature {
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.1);
+}
+
+/* Status Indicators */
+.hologram-status-indicator {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hologram-status-blue {
+  background: rgba(59, 130, 246, 0.2);
+  color: rgba(59, 130, 246, 0.9);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.1);
+}
+
+.hologram-status-emerald {
+  background: rgba(34, 197, 94, 0.2);
+  color: rgba(34, 197, 94, 0.9);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.1);
+}
+
+.hologram-status-purple {
+  background: rgba(147, 51, 234, 0.2);
+  color: rgba(147, 51, 234, 0.9);
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  box-shadow: 0 0 8px rgba(147, 51, 234, 0.1);
+}
+
+/* Status Displays */
+.hologram-status-display {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hologram-badge-green {
+  background: rgba(34, 197, 94, 0.1);
+  border: 2px solid rgba(34, 197, 94, 0.3);
+  color: rgba(34, 197, 94, 0.9);
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.1);
+}
+
+.hologram-badge-amber {
+  background: rgba(245, 158, 11, 0.1);
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  color: rgba(245, 158, 11, 0.9);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.1);
+}
+
+.hologram-badge-red {
+  background: rgba(239, 68, 68, 0.1);
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  color: rgba(239, 68, 68, 0.9);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+}
+
+/* Finding Display */
+.hologram-finding-display {
+  position: relative;
+  background: rgba(6, 182, 212, 0.05);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+/* Alert Panel */
+.hologram-alert-panel {
+  position: relative;
+  background: rgba(245, 158, 11, 0.1);
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+/* Tabs */
+.hologram-tabs-list {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 12px;
+  padding: 4px;
+  backdrop-filter: blur(10px);
+}
+
+.hologram-tab {
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  color: rgba(6, 182, 212, 0.7);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.hologram-tab[data-state="active"] {
+  background: rgba(6, 182, 212, 0.2);
+  color: rgba(6, 182, 212, 0.9);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+}
+
+/* Data Rows */
+.hologram-data-row {
+  position: relative;
+  background: rgba(6, 182, 212, 0.05);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.hologram-data-row:hover {
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.1);
+}
+
+.hologram-data-row-alert {
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.hologram-data-row-alert:hover {
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+}
+
+.hologram-data-row-high {
+  background: rgba(59, 130, 246, 0.05);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.hologram-data-row-high:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+}
+
+/* Detection Badges */
+.hologram-detection-badge {
+  position: relative;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 12px;
+  padding: 4px 12px;
+  color: rgba(239, 68, 68, 0.9);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+}
+
+.hologram-detection-badge-high {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: rgba(59, 130, 246, 0.9);
+}
+
+/* Progress Bars */
+.hologram-progress-container {
+  position: relative;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hologram-progress-bar {
+  background: rgba(15, 23, 42, 0.9);
+  border: none;
+  height: 12px;
+}
+
+.hologram-progress-bar .bg-primary {
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.8), rgba(147, 51, 234, 0.8));
+}
+
+.hologram-progress-bar-alert .bg-primary {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.8), rgba(245, 158, 11, 0.8));
+}
+
+.hologram-progress-bar-high .bg-primary {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.8), rgba(6, 182, 212, 0.8));
+}
+
+/* No Data States */
+.hologram-no-data {
+  position: relative;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: rgba(6, 182, 212, 0.02);
+  border: 1px solid rgba(6, 182, 212, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Standby States */
+.hologram-panel-standby {
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid rgba(6, 182, 212, 0.4);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+}
+
+.hologram-standby-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 2rem;
+}
+
+.hologram-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(71, 85, 105, 0.4);
+  transition: all 0.3s ease;
+}
+
+.hologram-indicator.active {
+  background: rgba(6, 182, 212, 0.8);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+}
+
+/* Panel Variants */
+.hologram-panel-error {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.05);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.1);
+}
+
+.hologram-panel-warning {
+  border-color: rgba(59, 130, 246, 0.4);
+  background: rgba(59, 130, 246, 0.05);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+}
+
+/* Remove all animations and moving effects */
+* {
+  animation: none !important;
+  transition: all 0.3s ease;
+}
+
+/* Keep only essential hover effects */
+.hologram-button-primary:hover:not(:disabled),
+.hologram-button-secondary:hover,
+.hologram-button-small:hover,
+.hologram-feature-card:hover,
+.hologram-data-row:hover,
+.neural-stat-card:hover {
+  transform: translateY(-1px);
+}
+
+/* Remove all pulse, glow, and movement animations */
+.hologram-pulse-ring,
+.hologram-standby-pulse,
+.hologram-status-pulse,
+.hologram-alert-pulse,
+.hologram-finding-underline,
+.hologram-feature-pulse,
+.hologram-badge-pulse,
+.hologram-badge-pulse-red,
+.hologram-badge-pulse-blue,
+.hologram-progress-glow,
+.hologram-progress-glow-red,
+.hologram-progress-glow-blue,
+.hologram-success-pulse,
+.neural-detection-pulse,
+.hologram-upload-scanner,
+.hologram-image-overlay,
+.neural-processing-wave,
+.neural-layer-pulse,
+.neural-pulse-ring {
+  display: none;
+}
+
+/* Remove particle effects */
+.hologram-particle {
+  display: none;
+}
+
+/* Remove scanning lines */
+.hologram-scan-lines {
+  display: none;
+}
+
+/* Remove data streams */
+.hologram-data-streams {
+  display: none;
+}
+
+/* Remove button glow effects */
+.hologram-button-glow {
+  display: none;
+}

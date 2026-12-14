@@ -1,0 +1,8 @@
+image,predicted_labels,actual_labels,feedback,filename,labels
+C:\Users\amina\OneDrive\Desktop\project\backend\feedback_data\incorrect\00000071_005.png,Atelectasis|Effusion|Consolidation|Hernia,Effusion|Infiltration,incorrect,00000071_005.png,Effusion|Infiltration
+C:\Users\amina\OneDrive\Desktop\project\backend\feedback_data\incorrect\00000013_041.png,Cardiomegaly|Mass,Emphysema,incorrect,00000013_041.png,Emphysema
+C:\Users\amina\OneDrive\Desktop\project\backend\feedback_data\incorrect\00000116_017.png,Effusion|Cardiomegaly|Atelectasis,Effusion|Consolidation,incorrect,00000116_017.png,Effusion|Consolidation
+C:\Users\amina\OneDrive\Desktop\project\backend\feedback_data\incorrect\00000116_007.png,Effusion,Effusion|Consolidation|Infiltration,incorrect,00000116_007.png,Effusion|Consolidation|Infiltration
+C:\Users\amina\OneDrive\Desktop\project\backend\feedback_data\incorrect\00000013_043.png,Cardiomegaly|Infiltration,Pleural_Thickening|Mass,incorrect,00000013_043.png,Pleural_Thickening|Mass
+C:\Users\amina\OneDrive\Desktop\project\backend\feedback_data\incorrect\00000181_033.png,Infiltration|Effusion|Edema|Atelectasis,Consolidation,incorrect,00000181_033.png,Consolidation
+C:\Users\amina\OneDrive\Desktop\project\backend\feedback_data\incorrect\00000067_000.png,Infiltration,Fibrosis,incorrect,00000067_000.png,Fibrosis
